@@ -12,7 +12,7 @@ flowchart LR
 
 ## Try the chat CLI
 
-Start with Linux, Conda, FFmpeg, and a CUDA-capable GPU. [venvs/](venvs/) has separate environments for the CLI and model services. [The AudioCraft service](services/audiocraft_service.py) loads MusicGen Melody, AudioGen, and Bark. WavMark needs its own package and weights. The model services need network access on the first run to fetch weights unless the files are already cached.
+Start with Linux, Conda, FFmpeg, and a CUDA-capable GPU. [venvs/](venvs/) has separate environments for the CLI and model services. [The AudioCraft service](services/audiocraft_service.py) loads MusicGen Melody, AudioGen, and Bark. Install WavMark separately. The services fetch their model weights on the first run if they aren’t cached.
 
 In a local copy of `config.json`, omit the checked-in `api_key` so the CLI reads your own `OPENAI_KEY`. For text-to-music, set `SERVICE_URL=127.0.0.1`, `AUDIOCRAFT_SERVICE_PORT=8089`, and `WAVMARK_SERVICE_PORT=8093` in the CLI and service shells. From the repo root, start `python services/audiocraft_service.py` in the AudioCraft environment and `python services/wavmark_service.py` in the WavCraft environment.
 
